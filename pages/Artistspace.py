@@ -65,7 +65,7 @@ def build_artist_space(plays):
                          "minutes": round(minutes[artist])
                          })
 
-    df = pd.DataFrame
+    df = pd.DataFrame(rows)
     rng = np.random.default_rng(0)
 
     for dim in DIMS:
