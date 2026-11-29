@@ -46,7 +46,7 @@ DIMS =["arousal", "valence", "depth"] #three dimensions that every song can be c
 
 def artist_point(tags):
     genres = [genre_of_tag(t) for t in tags]
-    known = [Scores[g] for g in Scores if g in Scores]
+    known = [Scores[g] for g in genres if g in Scores]
     if not known:
         return None
     return tuple(round(sum(v)/ len(known), 1) for v in zip(*known) )
@@ -66,11 +66,15 @@ def build_artist_space(plays):
                          })
 
     df = pd.DataFrame(rows)
+
+    if df.empty:
+        return df, covered, len(chosen)
+    
     rng = np.random.default_rng(0)
 
     for dim in DIMS:
         df[dim] = (df[dim] + rng.normal(0, 0.2, len(df))).clip(1, 10).round(2) #this is here so that artist don't sit untop of each other when they are similar
-        return df, covered, len(chosen)
+    return df, covered, len(chosen)
 
 
 if "plays" not in st.session_state:
@@ -78,6 +82,10 @@ if "plays" not in st.session_state:
     st.stop()
 
 artists, covered, n_looked_up = build_artist_space(st.session_state.plays)
+if artists.empty:
+    st.info("No genre found in the lookup")
+    st.stop()
+
 st.caption(f"{len(artists)} of your top {n_looked_up} artists"
            f"({covered: .0%} of your listening time). Artists without genre tag are left out.")
 
@@ -88,9 +96,9 @@ st.caption(f"{len(artists)} of your top {n_looked_up} artists"
 
 
 #this is the ssimiong finder using 
-def find_similar(df: pd.DataFrame, artists: str, k: int = 5) -> pd.DataFrame:
+def find_similar(df: pd.DataFrame, artist: str, k: int = 5) -> pd.DataFrame:
     """The k artists closest to `artist` in 3D space (Euclidean distance)."""
-    target = df.loc[df["artist"] == artists, DIMS].to_numpy()        # shape (1, 3)
+    target = df.loc[df["artist"] == artist, DIMS].to_numpy()        # shape (1, 3)
     distances = np.linalg.norm(df[DIMS].to_numpy() - target, axis=1)
     return (
         df.assign(distance=distances.round(2))
@@ -121,7 +129,7 @@ fig.add_trace(go.Scatter3d(
     x=artists["arousal"], y=artists["valence"], z=artists["depth"],
     mode="markers",
     marker=dict(size=4, color="#9AA0A6", opacity=0.5),
-    text=artists["song"] + " – " + artists["artist"],
+    text=artists["artist"],
     hovertemplate="%{text}<br>Arousal %{x} · Valence %{y} · Depth %{z}<extra></extra>",
     name="All artists",
 )) #adds songs to the figure and the hovertemplate command will show song name and artist when you hover over a dot
