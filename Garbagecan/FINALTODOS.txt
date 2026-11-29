@@ -1,8 +1,8 @@
 Final to-dos:
 -clean up Website:
-	-make it so users can upload zips as well
-	-upload own example dataset(lukas)
--finalize Usability of api call
+	-make it so users can upload zips as well (done)
+	-upload own example dataset(lukas) (done)
+-finalize Usability of api call (done)
 -make folder in GitHub with all the non-essential/"garbage" files, ones that were abandoned in the process
 -Think about struggles/what went well/ai usage for presentation
 ...
