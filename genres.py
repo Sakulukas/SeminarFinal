@@ -116,7 +116,7 @@ def genre_shares(plays, genre_of, freq="Q", max_genres=None): #goal: in each qua
     data = plays[["ts", ARTIST, "sec_played"]].copy() #creates copy of time, artist and seconds played, important for making seperate table, s.t. original plays are not tampered with
     data["genre"] = data[ARTIST].map(genre_of).fillna(NOT_LOOKED_UP) #.map(genre_of) looks up each play's artist, fillna fills NotaNumber
     data["period"] = data["ts"].dt.tz_localize(None).dt.to_period(freq).astype(str)
-    seconds = data.pivot_table(index="period", columns="genre", values="sec_played",seconds = data.pivot_table, 
+    seconds = data.pivot_table(index="period", columns="genre", values="sec_played", 
                                aggfunc="sum", fill_value=0)
 
     if max_genres is not None:
