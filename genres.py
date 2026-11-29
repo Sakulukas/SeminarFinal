@@ -112,6 +112,19 @@ def pick_artists(plays, coverage=0.8, max_artists=150): #stops at 80% coverage, 
     covered = time_per_artist.loc[chosen].sum() / time_per_artist.sum() #calculates actual coverage (might be above 0.8, bcs before might be 0.78, so include 1 more which brings it to 0.82)
     return chosen, covered #function returns how much of listening time is accounted for, and the list of artists to look up
 
+def genre_shares(plays, genre_of, freq="Q", max_genres=None): #goal: in each quarter, what share of my listening time went to which genre?
+    data = plays[["ts", ARTIST, "sec_played"]].copy() #creates copy of time, artist and seconds played, important for making seperate table, s.t. original plays are not tampered with
+    data["genre"] = data[ARTIST].map(genre_of).fillna(NOT_LOOKED_UP) #.map(genre_of) looks up each play's artist, fillna fills NotaNumber
+    data["period"] = data["ts"].dt.tz_localize(None).dt.to_period(freq).astype(str)
+    seconds = data.pivot_table(index="period", columns="genre", values="sec_played", 
+                               aggfunc="sum", fill_value=0)
 
+    if max_genres is not None:
+        totals = seconds.drop(columns=[OTHER, NOT_LOOKED_UP], errors="ignore").sum()
+        rest = totals.sort_values(ascending=False).index[max_genres:]
+        if len(rest):
+            seconds[OTHER] = seconds.get(OTHER, 0) + seconds[rest].sum(axis=1)
+            seconds = seconds.drop(columns=rest)
 
-
+    shares = seconds.div(seconds.sum(axis=1), axis=0)
+    return shares.reset_index().melt(id_vars="period", var_name="genre", value_name="share")
