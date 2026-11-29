@@ -23,9 +23,13 @@ source = st.radio("Which data do you want to explore?",
 
 df_music = None
 if source == "Upload your own":
-    uploaded = st.file_uploader("Your Spotify JSON files", type="json", accept_multiple_files=True)
+    uploaded = st.file_uploader("Drag and drop the ZIP file from Spotify, or the JSON files inside it",
+                                type=["zip", "json"], accept_multiple_files=True)
     if uploaded:
-        df_music = from_uploads(uploaded) #see data_loading -> from_uploads uses data cleaning function
+        try:
+            df_music = from_uploads(uploaded) #see data_loading -> from_uploads uses data cleaning function
+        except ValueError as error:
+            st.error(str(error))
 else: 
     choice = st.selectbox("Pick one of ours", list(examples))
     df_music = from_example(examples[choice])
