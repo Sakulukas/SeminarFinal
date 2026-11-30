@@ -7,6 +7,7 @@ from ui import card, render_header
 import streamlit as st 
 from genres import genre_of_tag, pick_artists, ARTIST
 from api_call import get_artist_info, get_similar_artists
+from name_matching import minutes_by_variant, minutes_listened
 #the goal of this page is the creation of a 3d space that is similar to a probability density cloud (see electron3d.py on github repo). Each song gets a rating in the
 #three categories and will then get a vector attached that. the coordinates of your songs will show you trends in your song choices as well as 
 #show you songs thta are similar to it. This will be done by estimating the euklidian distance between songs 
@@ -183,10 +184,10 @@ N_NEW = 3            #how many new artists to show
 
 def discover_new_artists(artist, minutes_per_artist, n=N_NEW, max_minutes=NEW_MAX_MINUTES):
     """The n most similar artists on Last.fm that you listened to for less than max_minutes."""
-    listened = {name.lower(): m for name, m in minutes_per_artist.items()} #Last.fm and Spotify may write names differently
+    known = minutes_by_variant(minutes_per_artist) #Last.fm and Spotify may write names differently
     rows = []
     for candidate in get_similar_artists(artist): #Last.fm returns the most similar first
-        mins = listened.get(candidate["name"].lower(), 0)
+        mins = minutes_listened(candidate["name"], known)
         if mins >= max_minutes:
             continue #you already know this artist
         point = artist_point(get_artist_info(candidate["name"]))
