@@ -126,7 +126,6 @@ TOOLTIP_CSS = """
 CARD_CSS = """
 <style>
 [class*="st-key-card_"] {
-    background: #8A2D3A
     border: 1px solid rgba(0, 0, 0, 0.06);
     border-radius: 16px;
     padding: 1.1rem 1.3rem;
