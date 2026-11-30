@@ -11,7 +11,7 @@ from api_call import get_artist_info, get_similar_artists
 #three categories and will then get a vector attached that. the coordinates of your songs will show you trends in your song choices as well as 
 #show you songs thta are similar to it. This will be done by estimating the euklidian distance between songs 
 
-st.set_page_config(page_title="Song Space", page_icon= "🌌", layout="wide")
+st.set_page_config(page_title="Artist Space", page_icon= "🌌", layout="wide")
 render_header()
 
 Scores = {
@@ -108,8 +108,8 @@ def find_similar(df: pd.DataFrame, artist: str, k: int = 5) -> pd.DataFrame:
     )
 
 
-st.title("Your Song Space")
-st.caption("3D coordinate system, where every dot is a song and similar songs are close to each other")
+st.title("Your Artist Space")
+st.caption("Find artists similar to each other")
 
 controls_col, plot_col = st.columns([1, 3]) #create columns
  
@@ -208,8 +208,8 @@ def discover_new_artists(artist, minutes_per_artist, n=N_NEW, max_minutes=NEW_MA
 
 st.divider()
 st.title("Discover new artists")
-st.caption(f"Pick one of your artists to see the {N_NEW} most similar artists on Last.fm "
-           f"that you have listened to for less than {NEW_MAX_MINUTES} minutes.")
+st.caption(f"Pick one of your artists to see the {N_NEW} most similar artists"
+           f"you don't yet know, based on what other people listen to.")
 
 minutes_per_artist = st.session_state.plays.groupby(ARTIST)["sec_played"].sum() / 60 #all your artists, not only the top ones
 
