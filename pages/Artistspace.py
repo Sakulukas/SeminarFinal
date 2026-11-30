@@ -267,7 +267,10 @@ else:
             table[["artist", "match", "minutes", "url"]],
             column_config={
                 "artist": "Artist",
-                "match": st.column_config.NumberColumn("Similarity on Last.fm", format="%d %%"),
+                "match": st.column_config.NumberColumn("Relative similarity", format="%d %%",
+                                                       help="100% = Last.fm's most similar artist to your pick. " \
+                                                       "The closest ones you already know are skipped, " \
+                                                       "relative similarity refers to similarity relative to the most similar pick."),
                 "minutes": "Minutes you listened",
                 "url": st.column_config.LinkColumn("Listen on Spotify", display_text="Open in Spotify"),
             },
