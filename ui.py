@@ -134,7 +134,7 @@ CARD_CSS = """
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 [class*="st-key-card_"]:hover {
-    transform: translateY(-2px);
+    /*transform: translateY(-2px); */
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
 }
 [data-testid="stMetricValue"] { font-size: 2rem; font-weight: 700; }
