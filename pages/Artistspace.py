@@ -1,4 +1,5 @@
 import numpy as np
+from urllib.parse import quote
 import pandas as pd
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
@@ -193,7 +194,8 @@ def discover_new_artists(artist, minutes_per_artist, n=N_NEW, max_minutes=NEW_MA
             continue #no genre tags, so it cannot be placed in the space
         a, v, d = point
         rows.append({"artist": candidate["name"], "match": candidate["match"], "minutes": round(mins),
-                     "arousal": a, "valence": v, "depth": d, "url": candidate["url"]})
+                     "arousal": a, "valence": v, "depth": d, 
+                     "url": "https://open.spotify.com/search/" + quote(candidate["name"])})
         if len(rows) == n:
             break
     new = pd.DataFrame(rows)
@@ -267,7 +269,7 @@ else:
                 "artist": "Artist",
                 "match": st.column_config.NumberColumn("Similarity on Last.fm", format="%d %%"),
                 "minutes": "Minutes you listened",
-                "url": st.column_config.LinkColumn("Listen on Last.fm", display_text="Open"),
+                "url": st.column_config.LinkColumn("Listen on Spotify", display_text="Open in Spotify"),
             },
             hide_index=True,
         )
