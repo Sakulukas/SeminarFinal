@@ -39,3 +39,38 @@ def get_artist_info(artist):
     except (requests.RequestException, ValueError, LastfmError) as error:
         print(f"Last.fm lookup failed for {artist!r}: {error}")
         return []
+
+@st.cache_data(ttl="7d", show_spinner=False) #similar artists are also only fetched once/wk
+def _fetch_similar(artist, api_key, limit):
+    """Similar artists from Last.fm, most similar first. errors are raised, so they are not cached"""
+    time.sleep(0.2)
+    params = {
+        "method": "artist.getsimilar",
+        "artist": artist,
+        "api_key": api_key,
+        "format": "json",
+        "autocorrect": 1,
+        "limit": limit,
+    }
+    response = requests.get(API_URL, params=params, timeout=10)
+    data = response.json()
+    if "error" in data:
+        if data["error"] == 6: #artist not found: a real answer, may be cached
+            return []
+        raise LastfmError(f"error {data['error']}: {data.get('message')}")
+    response.raise_for_status()
+    return [{"name": a["name"], "match": float(a["match"]), "url": a.get("url", "")}
+            for a in data["similarartists"]["artist"]]
+
+
+def get_similar_artists(artist, limit=30):
+    """Returns [{"name", "match" (0-1), "url"}, ...]. Empty list if the API has nothing or is not reachable"""
+    try:
+        api_key = st.secrets["LASTFM_API_KEY"]
+    except Exception:
+        return []
+    try:
+        return _fetch_similar(artist, api_key, limit)
+    except (requests.RequestException, ValueError, KeyError, LastfmError) as error:
+        print(f"Last.fm similar-artist lookup failed for {artist!r}: {error}")
+        return []
