@@ -53,6 +53,8 @@ def render_analysis(df_plays, df_music=None, style_figure=None, card_factory=Non
         fig.update_layout(width=None, autosize=True)
         st.plotly_chart(style(fig), width="stretch", theme=None, key=key)
 
+    render_top_songs(df_plays, df_music, style_figure=style, card_factory=card)  #top songs + total listening time
+
     with card('top_artists'):
         st.subheader('Top Artists')
         year, month = period_controls(plays,'top')
@@ -103,7 +105,6 @@ def render_analysis(df_plays, df_music=None, style_figure=None, card_factory=Non
                 st.caption('Search and select an artist to see their detailed comeback history and last recorded play.')
             st.caption('The chart shows up to 15 artists. Missing export data can look like a listening pause.')
 
-    render_top_songs(df_plays, df_music, style_figure=style, card_factory=card)  #top songs + total listening time
 
     with card('heatmap'):
         st.subheader('Weekly Listening Pattern')
