@@ -46,6 +46,7 @@ XMAS = {
 #Christmas theme ("Alternative 2"), applied as CSS on top of config.toml ── this is done with a css template 
 XMAS_CSS = """
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap');
 /* page + top bar */
 .stApp,
 header[data-testid="stHeader"] {
@@ -90,23 +91,39 @@ header[data-testid="stHeader"] {
  
 .stApp a { color: #8A2D3A !important; }
 
-@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap');
-.stApp h1 {{
+
+.stApp h1 {
     font-family: 'Mountains of Christmas', cursive !important;
     font-size: 3rem !important;
-}}
-[class*="st-key-card_"] {{
+}
+[class*="st-key-card_"] {
     border: 2px solid #E8B931 !important;          
     position: relative;
-}}
-[class*="st-key-card_"]:: after {{
+}
+[class*="st-key-card_"]:: after {
     content: "🎄";
     position: absolute; top: 0.5rem; right:0.7rem;
-    font-size: 1.1rem;
-}}
+    font-size: 1.1rem
+}
+
+.lights{position: fixed; top: 3.2rem; left: 0; right: 0;
+    display: flex; justify-content: space-around;
+    pointer-events: none;            
+    z-index: 998;
+}
+.lights i{
+    width:10px; height: 14px; border-radius:50%;
+    background:#E8B931; color: #E8B931;
+    box-shadow: 0 0 8px 2px currentColor;
+    animation: blink 1.6s infinite alternate;
+}
+.lights i:nth-child(3n+1){background: #A4243B; color: #A4243B; animation-delay: .5s; } 
+.lights i:nth-child(3n+2){background: #2E7D4F; color: #2E7D4F; animation-delay: 1s; }
+@keyframes blink { to {opacity: 0.3;} }
 </style>
 """
- 
+ #explanation of some css stuff: i:nth-child makes it so that the lightbulbs have alternating colours without much code (+1 starting with the frist, 
+ #+2 starting with the second etc.)
 # Hover tooltip for the coffee emoji 
 TOOLTIP_CSS = """
 <style>
@@ -157,7 +174,8 @@ CARD_CSS = """
 .stTabs [data-baseweb="tab"] p { font-size: 1.05rem; font-weight: 600; }
 </style>
 """
- 
+
+LIGHTS_HTML = "<div class='lights'>" + "<i></i>" * 30 + "</div>"
  
 
 def card(name: str):
@@ -181,14 +199,18 @@ def is_xmas() -> bool:
 def render_header() -> None:
     _init_state()
 
-    if st.session_state.pop("snow_burst",False):
-        st.snow()
 
     if "coffee_text" not in st.session_state:
         st.session_state.coffee_text = make_coffee_text()
  
     css = TOOLTIP_CSS + CARD_CSS + (XMAS_CSS if is_xmas() else "")
     st.markdown(css, unsafe_allow_html=True)
+
+    if is_xmas():
+        st.markdown(LIGHTS_HTML, unsafe_allow_html=True)
+
+    if st.session_state.pop("snow_burst",False):
+            st.snow()
  
     _, coffee_col, toggle_col = st.columns([10, 1, 2], vertical_alignment="center")
  
