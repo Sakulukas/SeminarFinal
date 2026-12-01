@@ -35,7 +35,7 @@ AUTUMN = {
 }
 
 XMAS = {
-    "bg": "#DCE0E8",
+    "bg": "#307E41",
     "sidebar": "#6B212C",
     "sidebar_text": "#F5ECE6",
     "text": "#27363F",
@@ -43,7 +43,7 @@ XMAS = {
     "accent_hover": "#8A2D3A",
 }
 
-#header changes: if doesn't work replace visibility with background-color: rgba(255, 255, 255, 0.0) !important
+#header changes: if doesn't work replace visibility with background-color: rgba(255, 255, 255, 0.0) !important -- have to change this 
 #Christmas theme ("Alternative 2"), applied as CSS on top of config.toml ── this is done with a css template 
 XMAS_CSS = """
 <style>
@@ -51,7 +51,7 @@ XMAS_CSS = """
 /* page + top bar */
 .stApp,
 header[data-testid="stHeader"] {
-   background-color: ##DCE0E8 !important;
+   background-color: #307E41 !important;
 }
  
 /* main text */
