@@ -43,7 +43,7 @@ XMAS = {
     "accent_hover": "#8A2D3A",
 }
 
-#Christmas theme ("Alternative 2"), applied as CSS on top of config.toml ── this is done with a css template I found 
+#Christmas theme ("Alternative 2"), applied as CSS on top of config.toml ── this is done with a css template 
 XMAS_CSS = """
 <style>
 /* page + top bar */
@@ -89,6 +89,21 @@ header[data-testid="stHeader"] {
 .stButton > button p { color: #FFFFFF !important; }
  
 .stApp a { color: #8A2D3A !important; }
+
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap');
+.stApp h1 {{
+    font-family: 'Mountains of Christmas', cursive !important;
+    font-size: 3rem !important;
+}}
+[class*="st-key-card_"] {{
+    border: 2px solid #E8B931 !important;          
+    position: relative;
+}}
+[class*="st-key-card_"]:: after {{
+    content: "🎄";
+    position: absolute; top: 0.5rem; right:0.7rem;
+    font-size: 1.1rem;
+}}
 </style>
 """
  
@@ -158,13 +173,16 @@ def _init_state() -> None:
 def _sync_toggle() -> None:
     # Widget keys are wiped on page change, so it keeps the value in 'xmas' too
     st.session_state.xmas = st.session_state._xmas_toggle
- 
+    st.session_state.snow_burst = st.session_state.xmas
 
 def is_xmas() -> bool:
     return st.session_state.get("xmas", False)
 
 def render_header() -> None:
     _init_state()
+
+    if st.session_state.pop("snow_burst",False):
+        st.snow()
 
     if "coffee_text" not in st.session_state:
         st.session_state.coffee_text = make_coffee_text()
