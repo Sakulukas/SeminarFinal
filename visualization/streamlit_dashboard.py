@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 from visualization.analysis_data import ARTIST, prepare_music, filter_period, search_artists
 from visualization.plot_top_artists import plot_top_artists
+from visualization.plot_top_songs import render_top_songs
 from visualization.plot_heatmap import plot_listening_heatmap
 from visualization.plot_artist_history import plot_artist_history
 from visualization.plot_skip_rates import plot_skip_rates
@@ -60,6 +61,8 @@ def render_analysis(df_plays, df_music=None, style_figure=None, card_factory=Non
             st.info('No listening data for this period.')
         else:
             show(plot_top_artists(data),'top_chart')
+
+    render_top_songs(df_plays, df_music, style_figure=style, card_factory=card)  #top songs + total listening time
 
     with card('heatmap'):
         st.subheader('Weekly Listening Pattern')
