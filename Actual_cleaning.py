@@ -47,7 +47,7 @@ def load_audio_data(folder=DATA_FOLDER):
 ####### Step 2: clean
 def clean_data(df_raw):
     df = df_raw.copy(deep=True)  # preserve the original dataset
- 
+    df = df.drop_duplicates(subset=["ts", "spotify_track_uri", "ms_played"])
     #### Remove audiobooks
     # Must happen BEFORE dropping the audiobook columns, because we need them to recognise audiobooks.
     # Older exports may not have these columns at all, so only use the ones that exist.
