@@ -43,6 +43,7 @@ XMAS = {
     "accent_hover": "#8A2D3A",
 }
 
+#header changes: if doesn't work replace visibility with background-color: rgba(255, 255, 255, 0.0) !important
 #Christmas theme ("Alternative 2"), applied as CSS on top of config.toml ── this is done with a css template 
 XMAS_CSS = """
 <style>
@@ -50,7 +51,7 @@ XMAS_CSS = """
 /* page + top bar */
 .stApp,
 header[data-testid="stHeader"] {
-    background-color: rgba(255, 255, 255, 0.0) !important;
+    visibility: hidden;
 }
  
 /* main text */
