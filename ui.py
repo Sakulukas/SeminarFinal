@@ -50,7 +50,7 @@ XMAS_CSS = """
 /* page + top bar */
 .stApp,
 header[data-testid="stHeader"] {
-    background-color: #DCE0E8 !important;
+    background-color: rgba(255, 255, 255, 0.0) !important;
 }
  
 /* main text */
