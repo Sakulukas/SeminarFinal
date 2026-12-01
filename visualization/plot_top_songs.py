@@ -92,6 +92,14 @@ def render_top_songs(df_plays, df_music=None, style_figure=None, card_factory=No
     plays = prepare_songs(df_plays, plays_only=True)  #does not count songs below 30 seconds of listening time
     music = prepare_songs(df_music if df_music is not None else df_plays, plays_only=False)  #everything user has listened to
 
+    if not music.empty:
+            with card("total_time"):
+                minutes = music["sec_played"].sum() / 60
+                st.subheader("Your total listening time")
+                st.metric("Minutes listened", f"{minutes:,.0f}")
+                st.caption(f"You've listened to {minutes / 60:,.0f} hours, or {minutes / 1440:,.1f} days of music, "
+                           f"from {music['ts'].min():%d %b %Y} to {music['ts'].max():%d %b %Y}. ")
+                
     with card("top_songs"):
         st.subheader("Top Songs")
         if plays.empty:
@@ -109,10 +117,4 @@ def render_top_songs(df_plays, df_music=None, style_figure=None, card_factory=No
             st.caption(f"Ranked by number of plays, "
                        f"from {data['ts'].min():%d %b %Y} to {data['ts'].max():%d %b %Y}.")
 
-    if not music.empty:
-        with card("total_time"):
-            minutes = music["sec_played"].sum() / 60
-            st.subheader("Your total listening time")
-            st.metric("Minutes listened", f"{minutes:,.0f}")
-            st.caption(f"You've listened to {minutes / 60:,.0f} hours, or {minutes / 1440:,.1f} days of music, "
-                       f"from {music['ts'].min():%d %b %Y} to {music['ts'].max():%d %b %Y}. ")
+    
