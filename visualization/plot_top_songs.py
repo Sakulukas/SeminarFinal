@@ -1,7 +1,9 @@
 import math
+from contextlib import nullcontext
 
 import pandas as pd 
 import plotly.express as px
+import streamlit as st
 
 from visualization.analysis_data import ARTIST, TZ
 
@@ -81,3 +83,36 @@ def plot_top_songs(songs):
     fig.update_xaxes(showline=True, linecolor="#333333", linewidth=1, ticks="outside")
     fig.update_yaxes(showline=True, linecolor="#333333", linewidth=1, ticks="outside")
     return fig
+
+def render_top_songs(df_plays, df_music=None, style_figure=None, card_factory=None):
+    """Top songs (with a "since year" selection) and the total listening time, as cards on the Analysis page."""
+    style = style_figure or (lambda fig: fig)
+    card = card_factory or (lambda name: nullcontext())
+
+    plays = prepare_songs(df_plays, plays_only=True)  #does not count songs below 30 seconds of listening time
+    music = prepare_songs(df_music if df_music is not None else df_plays, plays_only=False)  #everything user has listened to
+
+    with card("top_songs"):
+        st.subheader("Top Songs")
+        if plays.empty:
+            st.info("No songs found in this dataset.")  #no st.stop() here: it would also stop the rest of the Analysis page
+        else:
+            years = sorted(plays["ts"].dt.year.unique().tolist())
+            if st.session_state.get("top_songs_since") not in [None, *years]:  #new upload with other years
+                del st.session_state["top_songs_since"]
+            year = st.selectbox("Period", years, format_func=lambda y: f"Since {y}", key="top_songs_since")
+
+            data = since_year(plays, year)
+            fig = plot_top_songs(top_songs(data))
+            fig.update_layout(width=None, autosize=True)
+            st.plotly_chart(style(fig), width="stretch", theme=None, key="top_songs_chart")
+            st.caption(f"Ranked by number of plays, "
+                       f"from {data['ts'].min():%d %b %Y} to {data['ts'].max():%d %b %Y}.")
+
+    if not music.empty:
+        with card("total_time"):
+            minutes = music["sec_played"].sum() / 60
+            st.subheader("Your total listening time")
+            st.metric("Minutes listened", f"{minutes:,.0f}")
+            st.caption(f"You've listened to {minutes / 60:,.0f} hours, or {minutes / 1440:,.1f} days of music, "
+                       f"from {music['ts'].min():%d %b %Y} to {music['ts'].max():%d %b %Y}. ")
