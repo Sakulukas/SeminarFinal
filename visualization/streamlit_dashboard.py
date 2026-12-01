@@ -105,6 +105,15 @@ def render_analysis(df_plays, df_music=None, style_figure=None, card_factory=Non
                 st.caption('Search and select an artist to see their detailed comeback history and last recorded play.')
             st.caption('The chart shows up to 15 artists. Missing export data can look like a listening pause.')
 
+    with card('skip_rates'):
+            st.subheader('Skip Rates by Artist')
+            if music is None:
+                st.info('Skip analysis needs the complete cleaned music table, including entries shorter than 30 seconds.')
+            else:
+                year, month = period_controls(music,'skip')
+                threshold = st.number_input('Skip threshold (seconds)',min_value=1,value=30,step=1,key='skip_seconds')
+                st.caption('Skip = more than 0 seconds and less than the threshold. Artists need at least 20 entries in the selected period.')
+                show(plot_skip_rates(music,threshold,year,month),'skip_chart')
 
     with card('heatmap'):
         st.subheader('Weekly Listening Pattern')
@@ -114,16 +123,6 @@ def render_analysis(df_plays, df_music=None, style_figure=None, card_factory=Non
             st.info('No listening data for this period.')
         else:
             show(plot_listening_heatmap(data),'heat_chart')
-
-    with card('skip_rates'):
-        st.subheader('Skip Rates by Artist')
-        if music is None:
-            st.info('Skip analysis needs the complete cleaned music table, including entries shorter than 30 seconds.')
-        else:
-            year, month = period_controls(music,'skip')
-            threshold = st.number_input('Skip threshold (seconds)',min_value=1,value=30,step=1,key='skip_seconds')
-            st.caption('Skip = more than 0 seconds and less than the threshold. Artists need at least 20 entries in the selected period.')
-            show(plot_skip_rates(music,threshold,year,month),'skip_chart')
 
     with card('discovery'):
         st.subheader('Discovery vs. Familiarity')
