@@ -51,7 +51,7 @@ XMAS_CSS = """
 /* page + top bar */
 .stApp,
 header[data-testid="stHeader"] {
-    visibility: hidden;
+   background-color: rgba(255, 255, 255, 0.0) !important;
 }
  
 /* main text */
