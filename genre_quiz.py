@@ -22,10 +22,10 @@ def nearest_type(point):
         return best_name, Types[best_name]
 
 Questions = [
-    ("What's your favourite drink?", {
+    ("What's your fQuavourite drink?", {
         "El Tony Mate": (2, 1, 1),
         "Coffee": (1, -1, 2),
-        "Water": (-2, 0, 1)
+        "Water": (-2, 0, 1),
         "Beer": (1, 2, -2),
     }),
     ("What's your favourite weather?", {
@@ -46,10 +46,10 @@ Questions = [
         "Tyrrell's": (0, 1, 2),
         "Dorito": (2, 1, -2)
     }),
-    ("What's your dream vacation spot?": {
-        "Las Vegas": (3, 1, -3),
-        "Beijing": (1, 2, 1),
-        "Casablanca": (1, 2, 2),
-        ""
-    })
-]
+    ("What's your dream vacation spot?", {
+        "Las Vegas": (3, -1, -3),
+        "Beijing": (1, 1, 1),
+        "Casablanca": (1, 2, 1),
+        "Tbilisi": (-1, 2, 2)
+    })]
+
