@@ -82,21 +82,6 @@ def build_artist_space(plays):
     return df, covered, len(chosen)
 
 
-if "plays" not in st.session_state:
-    st.warning("Load some data on the main page first")
-    st.stop()
-
-artists, covered, n_looked_up = build_artist_space(st.session_state.plays)
-if artists.empty:
-    st.info("No genre found in the lookup")
-    st.stop()
-
-st.caption(f"{len(artists)} of your top {n_looked_up} artists"
-           f"({covered: .0%} of your listening time). Artists without genre tag are left out.")
-
-
-
-
 
 
 
@@ -110,75 +95,6 @@ def find_similar(df: pd.DataFrame, artist: str, k: int = 5) -> pd.DataFrame:
         .query("artist != @artist")                                 # not itself
         .nsmallest(k, "distance")
     )
-
-
-st.title("Your Artist Space")
-st.caption("Find artists similar to each other")
-
-controls_col, plot_col = st.columns([1, 3]) #create columns
- 
-with controls_col, card("controls"):
-    selected = st.selectbox("Pick an artist", artists["artist"])
-    k = st.slider("How many similar artists?", 1, 10, 5)
-    #show_cloud = st.toggle("Show density cloud") #this is a later idea that I haven't done the function to yet 
-
-similar = find_similar(artists, selected, k)
-selected_row = artists[artists["artist"] == selected]
-
-
-#this is the skeleton where every function is defined, but now these functions have to be created in a figure on streamlit
-
-fig = go.Figure()
-
-fig.add_trace(go.Scatter3d(
-    x=artists["arousal"], y=artists["valence"], z=artists["depth"],
-    mode="markers",
-    marker=dict(size=4, color="#9AA0A6", opacity=0.5),
-    text=artists["artist"],
-    hovertemplate="%{text}<br>Arousal %{x} · Valence %{y} · Depth %{z}<extra></extra>",
-    name="All artists",
-)) #adds songs to the figure and the hovertemplate command will show song name and artist when you hover over a dot
-
-fig.add_trace(go.Scatter3d(
-    x=similar["arousal"], y=similar["valence"], z=similar["depth"],
-    mode="markers",
-    marker=dict(size=7, color="#ea5a4f"),
-    text=similar["artist"],
-    hovertemplate="%{text}<extra>similar</extra>",
-    name="Similar",
-)) #this will show the songs deemed similar according to the euclidian distance
-
-fig.add_trace(go.Scatter3d(
-    x=selected_row["arousal"], y=selected_row["valence"], z=selected_row["depth"],
-    mode="markers",
-    marker=dict(size=11, color="#E8B931", symbol="diamond"),
-    text=selected_row["artist"],
-    hovertemplate="%{text}<extra>selected</extra>",
-    name="Selected",
-)) #this will show the selected song and will make it differ from the others (colour etc.)
-
-axis = dict(range=[1, 10]) #range of DIM is 1 to 10
-fig.update_layout(
-    scene=dict(
-        xaxis=dict(title="Arousal", **axis), #these rows name the different axes 
-        yaxis=dict(title="Valence", **axis),
-        zaxis=dict(title="Depth", **axis),
-    ),
-    height=650,
-    margin=dict(l=0, r=0, t=0, b=0),
-    paper_bgcolor="rgba(0,0,0,0)",   #this makes it transparent so that my theme can overwrite it 
-    legend=dict(orientation="h", y=1.02),
-)
-
-#the following lines make it so that it follows the same scheme as the other pages on the website
-with plot_col, card("plot"):
-    st.plotly_chart(fig, use_container_width=True) 
- 
-with card("similar_table"):
-    st.subheader(f"Artists similar to {selected}")
-    st.dataframe(similar[["artist", "minutes", "distance", *DIMS]], hide_index=True)
-
-
 # Discover: artists similar to one of yours that are (almost) new to you
 # ─────────────────────────────────────────────
 NEW_MAX_MINUTES = 50 #"new to you" = less than this many minutes in your history
@@ -210,75 +126,3 @@ def discover_new_artists(artist, minutes_per_artist, n=N_NEW, max_minutes=NEW_MA
     return new
 
 
-st.divider()
-st.title("Discover new artists")
-st.caption(f"Pick one of your artists to see the {N_NEW} most similar artists"
-           f"you don't yet know, based on what other people listen to.")
-
-minutes_per_artist = st.session_state.plays.groupby(ARTIST)["sec_played"].sum() / 60 #all your artists, not only the top ones
-
-discover_controls, discover_plot = st.columns([1, 3])
-with discover_controls, card("discover_controls"):
-    seed = st.selectbox("Start from", artists["artist"], key="discover_seed")
-
-with st.spinner("Asking Last.fm for similar artists..."):
-    new_artists = discover_new_artists(seed, minutes_per_artist)
-
-if new_artists.empty:
-    st.info(f"Last.fm has no similar artists for {seed} that are new to you and have genre tags.")
-else:
-    seed_row = artists[artists["artist"] == seed]
-    fig_new = go.Figure()
-    fig_new.add_trace(go.Scatter3d(
-        x=artists["arousal"], y=artists["valence"], z=artists["depth"],
-        mode="markers", marker=dict(size=3, color="#9AA0A6", opacity=0.3),
-        text=artists["artist"], hovertemplate="%{text}<extra>your artist</extra>", name="Your artists",
-    )) #your own artists, faint, for orientation
-    for _, row in new_artists.iterrows(): #a line from the selected artist to each new one
-        fig_new.add_trace(go.Scatter3d(
-            x=[seed_row["arousal"].iloc[0], row["arousal"]],
-            y=[seed_row["valence"].iloc[0], row["valence"]],
-            z=[seed_row["depth"].iloc[0], row["depth"]],
-            mode="lines", line=dict(color="#ea5a4f", width=3), hoverinfo="skip", showlegend=False,
-        ))
-    fig_new.add_trace(go.Scatter3d(
-        x=new_artists["arousal"], y=new_artists["valence"], z=new_artists["depth"],
-        mode="markers+text", marker=dict(size=8, color="#ea5a4f"),
-        text=new_artists["artist"], textposition="top center",
-        customdata=(new_artists["match"] * 100).round(), 
-        hovertemplate="%{text}<br>%{customdata}% similar on Last.fm<extra>new to you</extra>",
-        name="New to you",
-    ))
-    fig_new.add_trace(go.Scatter3d(
-        x=seed_row["arousal"], y=seed_row["valence"], z=seed_row["depth"],
-        mode="markers", marker=dict(size=11, color="#E8B931", symbol="diamond"),
-        text=seed_row["artist"], hovertemplate="%{text}<extra>selected</extra>", name="Selected",
-    ))
-    fig_new.update_layout(
-        scene=dict(xaxis=dict(title="Arousal", range=[1, 10]),
-                   yaxis=dict(title="Valence", range=[1, 10]),
-                   zaxis=dict(title="Depth", range=[1, 10])),
-        height=550, margin=dict(l=0, r=0, t=0, b=0),
-        paper_bgcolor="rgba(0,0,0,0)", legend=dict(orientation="h", y=1.02),
-    )
-    with discover_plot, card("discover_plot"):
-        st.plotly_chart(fig_new, width="stretch", key="discover_chart")
-
-    with card("discover_table"):
-        st.subheader(f"New artists similar to {seed}")
-        table = new_artists.assign(match=(new_artists["match"] * 100).round().astype(int))
-        st.dataframe(
-            table[["artist", "match", "minutes", "url"]],
-            column_config={
-                "artist": "Artist",
-                "match": st.column_config.NumberColumn("Relative similarity", format="%d %%",
-                                                       help="100% = Last.fm's most similar artist to your pick. " \
-                                                       "The closest ones you already know are skipped, " \
-                                                       "relative similarity refers to similarity relative to the most similar pick."),
-                "minutes": "Minutes you listened",
-                "url": st.column_config.LinkColumn("Listen on Spotify", display_text="Open in Spotify"),
-            },
-            hide_index=True,
-        )
-        st.caption("Similarity comes from Last.fm (based on which artists the same people listen to). "
-                   "The position in the space comes from the genre tags, so it can differ from the similarity.")

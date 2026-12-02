@@ -19,7 +19,7 @@ def nearest_type(point):
         dist = np.linalg.norm(np.array(info["point"]) - point)
         if dist < best_dist:
             best_name, best_dist = name, dist
-        return best_name, Types[best_name]
+    return best_name, Types[best_name]
 
 Questions = [
     ("What's your fQuavourite drink?", {
