@@ -38,7 +38,7 @@ XMAS = {
     "bg": "#307E41",
     "sidebar": "#6B212C",
     "sidebar_text": "#F5ECE6",
-    "text": "#27363F",
+    "text": "#F5ECE6",
     "accent": "#6B212C",
     "accent_hover": "#8A2D3A",
 }
@@ -51,7 +51,7 @@ XMAS_CSS = """
 /* page + top bar */
 .stApp,
 header[data-testid="stHeader"] {
-   background-color: #307E41 !important;
+    background-color: #307E41 !important;
 }
  
 /* main text */
@@ -107,7 +107,8 @@ header[data-testid="stHeader"] {
     font-size: 1.1rem
 }
 
-.lights{position: fixed; top: 3.2rem; left: 0; right: 0;
+.lights{position: fixed; top: 0.6rem; left: 0; right: 0;
+    z-index: 100000;
     display: flex; justify-content: space-around;
     pointer-events: none;            
     z-index: 998;
@@ -119,7 +120,7 @@ header[data-testid="stHeader"] {
     animation: blink 1.6s infinite alternate;
 }
 .lights i:nth-child(3n+1){background: #A4243B; color: #A4243B; animation-delay: .5s; } 
-.lights i:nth-child(3n+2){background: #2E7D4F; color: #2E7D4F; animation-delay: 1s; }
+.lights i:nth-child(3n+2){background: #E8E8E8; color: #E8E8E8; animation-delay: 1s; }
 @keyframes blink { to {opacity: 0.3;} }
 </style>
 """
