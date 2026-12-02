@@ -53,7 +53,7 @@ EPISODE_ALBUM_PATTERN = r"^\s*folge\s*\d+" #idea: radio plays only start with fo
 
 def remove_spoken_word(df):
     #aims to remove radio/audio plays
-    artist, album, track = "master_metadata_album_artist_name", "master_metadata_album_album_name"
+    artist, album, track = "master_metadata_album_artist_name", "master_metadata_album_album_name",
     "master_metadata_track_name"
     if df.empty or album not in df.columns:
         return df
