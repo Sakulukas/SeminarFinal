@@ -19,5 +19,5 @@ def make_example(name, raw_folder):
 
 if __name__ == "__main__":
     #make_example("Tobias", HERE/ "spotify_files" / "Tobias")   # only my files because all files get merged, so we make three subfolders for each group member
-    make_example("Lukas", HERE/ "spotify_files" / "Lukas")
-    #make_example("Niels", HERE/ "spotify_files" / "Niels")
+    #make_example("Lukas", HERE/ "spotify_files" / "Lukas")
+    make_example("Niels", HERE/ "spotify_files" / "Niels")

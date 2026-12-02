@@ -10,9 +10,9 @@ from pathlib import Path
 import pandas as pd
 from html import escape
 
-#Members = ["Niels", "Lukas", "Tobias"]
+Members = ["Niels", "Lukas", "Tobias"]
 example_path = Path(__file__).parent / "examples"
-Members = ["Tobias"]
+#Members = ["Tobias"]
 
 @st.cache_data
 def load_songs(name:str) -> pd.DataFrame:
@@ -235,7 +235,6 @@ def accent() -> str:
 
 
 def style_fig(fig):
-    """Make any Plotly figure match the current theme."""
     text = XMAS["text"] if is_xmas() else AUTUMN["text"]
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",   # transparent → shows the card behind it
