@@ -2,10 +2,11 @@ Final to-dos:
 -clean up Website:
 	-make it so users can upload zips as well (done)
 	-upload own example dataset(lukas) (done)
-	-change songspace text to artistspace
+	-change songspace text to artistspace (done)
 -finalize Usability of api call (done)
--make folder in GitHub with all the non-essential/"garbage" files, ones that were abandoned in the process
+-make folder in GitHub with all the non-essential/"garbage" files, ones that were abandoned in the process (ongoing/done)
 -Think about struggles/what went well/ai usage for presentation
-...
+-Clean code, like ui.py, remove Color w/o semicolon, unwanted (ongoing/done)
+-change order of visualizations
 	
 
