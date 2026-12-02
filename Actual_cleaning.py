@@ -42,8 +42,23 @@ def load_audio_data(folder=DATA_FOLDER):
  
     df_raw = pd.concat(frames, ignore_index=True)  # stacks the files below each other
     return df_raw
- 
- 
+
+"""
+ ###PROBLEM ENCOUNTERED: some audiobooks are recorded as songs, so look for popular ones/general words
+KNOWN_RADIO_PLAYS = {  "die drei ???", "die drei !!!", "tkkg", "benjamin blümchen", "bibi blocksberg",
+    "bibi & tina", "fünf freunde", "hui buh",
+}
+CHAPTER_PATTERN = r"\b(?:kapitel|chapter|teil)\s*\d+" #e.g. kapitel 1
+EPISODE_ALBUM_PATTERN = r"^\s*folge\s*\d+" #idea: radio plays only start with folge x:...
+
+def remove_spoken_word(df):
+    #aims to remove radio/audio plays
+    artist, album, track = "master_metadata_album_artist_name", "master_metadata_album_album_name"
+    "master_metadata_track_name"
+    if df.empty or album not in df.columns:
+        return df
+""" 
+    
 ####### Step 2: clean
 def clean_data(df_raw):
     df = df_raw.copy(deep=True)  # preserve the original dataset
