@@ -11,8 +11,9 @@
 	. dont need to mention making copy
 	. removed columns with personal data: ip_addr, platform; removed columns with uninteresting data:
 	  podcast columns, adiobnook columns
-	. briefly (one sentence) mention additional changes: time zone, skips kept and defined as 30 seconds, 	  	  encoding="utf-8", s.t. names like Beyonce and japanese titles are read correctly
-	. important: no classic merging in this Project, since 
+	. briefly (one sentence) mention additional changes: time zone, skips kept and defined as 30 seconds, 	  	  
+	  encoding="utf-8", s.t. names like Beyonce and japanese titles are read correctly
+	. also: filter first, then split (Elaborate in presentation)
 
  -API:
 	. overview: what does the api add to the app?
@@ -22,7 +23,8 @@
 		- SpotifyAPI: heavily restricted for new apps since 2026, not usable for this Project
 		- Rate Your Music: very good genre data, no public api and scraping is against its Terms
 		- MusicBrainz: free, no key, very low rate Limit, sparse genre data, no similarities
-		- Last.fm (our choice): tags for Artists and similar Artists, only key needed, free at time of 			  building
+		- Last.fm (our choice): tags for Artists and similar Artists, only key needed, free at time of 			  
+		  building
 	. setting up api: 
 		- made sure to keep key secret (gitignore, added key to secrets page in streamlit cloud)
 		- everything that communicates with last.fm is in one of 2 docs: if api changes, only one file is 		  affected, generally good: each file has a job s.t. we can work on different things without screwing 		  with each other.

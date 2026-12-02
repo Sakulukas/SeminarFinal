@@ -43,7 +43,7 @@ def load_audio_data(folder=DATA_FOLDER):
     df_raw = pd.concat(frames, ignore_index=True)  # stacks the files below each other
     return df_raw
 
-"""
+
  ###PROBLEM ENCOUNTERED: some audiobooks are recorded as songs, so look for popular ones/general words
 KNOWN_RADIO_PLAYS = {  "die drei ???", "die drei !!!", "tkkg", "benjamin blümchen", "bibi blocksberg",
     "bibi & tina", "fünf freunde", "hui buh",
@@ -57,7 +57,19 @@ def remove_spoken_word(df):
     "master_metadata_track_name"
     if df.empty or album not in df.columns:
         return df
-""" 
+    tracks = df[[artist, album, track]].drop_duplicates()
+    tracks = tracks.assign(is_chapter=tracks[track].str.contains(CHAPTER_PATTERN, case=False, na=False, regex=True))
+    per_album = tracks.groupby([artist, album]).agg(tracks=(track, "size"), chapters=("is_chapter", "sum"))
+    chapter_albums = per_album[(per_album["chapters"] >= 3) & (per_album["chapters"] >= per_album["tracks"] / 2)].index
+
+    is_chapter_album = pd.MultiIndex.from_frame(df[[artist, album]]).isin(chapter_albums)
+    is_episode_album = df[album].str.contains(EPISODE_ALBUM_PATTERN, case=False, na=False, regex=True)
+    is_known_series = df[artist].str.casefold().isin(KNOWN_RADIO_PLAYS)
+    spoken = is_chapter_album | is_episode_album | is_known_series
+
+    print("Radio play / audiobook rows removed (listed as music by Spotify):", int(spoken.sum()))
+    return df.loc[~spoken].copy()
+
     
 ####### Step 2: clean
 def clean_data(df_raw):
@@ -98,6 +110,9 @@ def clean_data(df_raw):
     is_music = df["master_metadata_track_name"].notna()
     df_music = df.loc[is_music].copy()
     print("Podcast rows (not music, left out of plays/skips):", (~is_music).sum())
+
+    #new part: remove radio plays/audiobooks thgat are listed as music on spotify
+    df_music = remove_spoken_word(df_music)
  
     #### Remove songs with 0 ms played (technical log entries, never actually heard)
     rows_before = len(df_music)
