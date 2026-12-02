@@ -15,8 +15,6 @@ from name_matching import minutes_by_variant, minutes_listened
 #three categories and will then get a vector attached that. the coordinates of your songs will show you trends in your song choices as well as 
 #show you songs thta are similar to it. This will be done by estimating the euklidian distance between songs 
 
-st.set_page_config(page_title="Artist Space", page_icon= "🌌", layout="wide")
-render_header()
 
 Scores = {
     "Metal":                    (9, 3, 6),
