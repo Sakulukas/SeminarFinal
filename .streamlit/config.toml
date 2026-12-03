@@ -11,15 +11,15 @@ gatherUsageStats = false
 # ACTIVE THEME: Autumn (warm, cozy, light)
 # ─────────────────────────────────────────────
 [theme]
-base = "light"                       # "light" or "dark" – fallback for anything not set
-primaryColor = "#7a5980"             # buttons, sliders, active widgets (burnt orange)
-backgroundColor = "#a96da3"          # main page background (warm cream)
-secondaryBackgroundColor = "#bc7c9c" # sidebar, inputs, expanders (light parchment)
-textColor = "#3b3b58"                # body text (dark chestnut)
-font = "sans-serif"                  # "sans-serif", "serif" or "monospace"
+base = "light"                       # "light" or "dark"
+primaryColor = "#6C5CE7"             # buttons, sliders, active widgets 
+backgroundColor = "#EEEAFF"          # main page background 
+secondaryBackgroundColor = "#E2DCFF" # sidebar, inputs, expanders 
+textColor = "#2B2A4C"                # body text ¨
+font = "monospace"                 
 
 
-# [theme.sidebar]                    # optional: give the sidebar its own colours
+# [theme.sidebar]                    # optional --> gives the msidebar own colourscheme
 # backgroundColor = "#4A2E1F"
 # textColor = "#FBF5EC"
 

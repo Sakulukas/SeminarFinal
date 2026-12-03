@@ -108,7 +108,7 @@ header[data-testid="stHeader"] {
 }
 
 .lights{position: fixed; top: 0.6rem; left: 0; right: 0;
-    z-index: 100000;
+    z-index: 1000000;
     display: flex; justify-content: space-around;
     pointer-events: none;            
     z-index: 998;
