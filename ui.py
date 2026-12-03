@@ -177,16 +177,6 @@ CARD_CSS = """
 </style>
 """
 
-BASE_CSS = """
-<style>
-.stApp {
-    background: linear-gradient(135deg, #F3E8FF 0%, #E0E7FF 50%, #DBEAFE 100%) fixed;
-}
-header[data-testid="stHeader"] {
-    background: transparent;            
-}
-</style>
-"""
 
 LIGHTS_HTML = "<div class='lights'>" + "<i></i>" * 30 + "</div>"
  
@@ -216,7 +206,7 @@ def render_header() -> None:
     if "coffee_text" not in st.session_state:
         st.session_state.coffee_text = make_coffee_text()
  
-    css = TOOLTIP_CSS + CARD_CSS + BASE_CSS + (XMAS_CSS if is_xmas() else "")
+    css = TOOLTIP_CSS + CARD_CSS +(XMAS_CSS if is_xmas() else "")
     st.markdown(css, unsafe_allow_html=True)
 
     if is_xmas():
