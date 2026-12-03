@@ -30,8 +30,8 @@ def make_coffee_text() -> str:
 
 
 AUTUMN = {
-    "accent": "#C2581F",
-    "text": "#3B2A20",
+   "accent": "#6C5CE7",
+    "text": "#2B2A4C",
 }
 
 XMAS = {
@@ -68,7 +68,7 @@ header[data-testid="stHeader"] {
  
 /* sidebar: dark red background, light text */
 [data-testid="stSidebar"] {
-    background-color: #8A2D3A !important;
+    background: #8A2D3A !important;
 }
 [data-testid="stSidebar"] * {
     color: #F5ECE6 !important;
@@ -177,6 +177,17 @@ CARD_CSS = """
 </style>
 """
 
+BASE_CSS = """
+<style>
+.stApp {
+    background: linear-gradient(135deg, #F3E8FF 0%, #E0E7FF 50%, #DBEAFE 100%) fixed;
+}
+header[data-testid="stHeader"] {
+    background: transparent;            
+}
+</style>
+"""
+
 LIGHTS_HTML = "<div class='lights'>" + "<i></i>" * 30 + "</div>"
  
 
@@ -205,7 +216,7 @@ def render_header() -> None:
     if "coffee_text" not in st.session_state:
         st.session_state.coffee_text = make_coffee_text()
  
-    css = TOOLTIP_CSS + CARD_CSS + (XMAS_CSS if is_xmas() else "")
+    css = TOOLTIP_CSS + CARD_CSS + BASE_CSS + (XMAS_CSS if is_xmas() else "")
     st.markdown(css, unsafe_allow_html=True)
 
     if is_xmas():

@@ -3,6 +3,7 @@
 runOnSave = true            # auto-rerun when you save a script 
 
 #this whole config file is just for looks, so you can adjust the colour schemes etc.
+#this is an example file i got online, where I just updated the names of the themes and the colours
 
 [browser]
 gatherUsageStats = false
