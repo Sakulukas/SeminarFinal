@@ -12,10 +12,10 @@ gatherUsageStats = false
 # ─────────────────────────────────────────────
 [theme]
 base = "light"                       # "light" or "dark" – fallback for anything not set
-primaryColor = "#C2581F"             # buttons, sliders, active widgets (burnt orange)
-backgroundColor = "#FBF5EC"          # main page background (warm cream)
-secondaryBackgroundColor = "#F1E3CF" # sidebar, inputs, expanders (light parchment)
-textColor = "#3B2A20"                # body text (dark chestnut)
+primaryColor = "#7ac6e1"             # buttons, sliders, active widgets (burnt orange)
+backgroundColor = "#3876bc"          # main page background (warm cream)
+secondaryBackgroundColor = "#295c9f" # sidebar, inputs, expanders (light parchment)
+textColor = "#090909"                # body text (dark chestnut)
 font = "sans-serif"                  # "sans-serif", "serif" or "monospace"
 
 

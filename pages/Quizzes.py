@@ -47,11 +47,3 @@ if submitted:
 
 
 
-
-
-@st.dialog("Celebrity Taste-alike")
-def celebrity_window():
-    st.write("This celebrity listens to the same music as you!")
-
-if st.button("Reveal the Celebrity"):
-    celebrity_window()

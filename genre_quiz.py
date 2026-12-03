@@ -6,7 +6,7 @@ from taste import build_artist_space, DIMS, Scores, artist_point
 
 Types = {
     "The Dreamer": {"point": (2, 8, 2), "emoji": "", "text": "Daydreaming your way to Uni"},
-    "The Thinker": {"point": (3, 8, 9), "emoji": "", "text": "Profound taste for deep conversations"},
+    "The Thinker": {"point": (3, 5, 9), "emoji": "", "text": "Profound taste for deep conversations"},
     "The Rebel": {"point": (9, 4, 6), "emoji": "", "text": "Intense, loud and authentic"},
     "The Sunshine": {"point": (6, 9, 3), "emoji": "", "text": "Brings a smile to everybody's face"},
     "The Wanderer": {"point": (3, 6, 4), "emoji": "", "text": "Calm background music for long trips"},
@@ -22,7 +22,7 @@ def nearest_type(point):
     return best_name, Types[best_name]
 
 Questions = [
-    ("What's your fQuavourite drink?", {
+    ("What's your favourite drink?", {
         "El Tony Mate": (2, 1, 1),
         "Coffee": (1, -1, 2),
         "Water": (-2, 0, 1),
