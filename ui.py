@@ -63,7 +63,7 @@ header[data-testid="stHeader"] {
 .stApp [data-testid="stCaptionContainer"],
 .stApp [data-testid="stMetricValue"],
 .stApp [data-testid="stMetricLabel"] {
-    color: #000000 !important;
+    color: #F5ECE6 !important;
 }
  
 /* sidebar: dark red background, light text */
@@ -101,7 +101,7 @@ header[data-testid="stHeader"] {
     border: 2px solid #E8B931 !important;          
     position: relative;
 }
-[class*="st-key-card_"]:: after {
+[class*="st-key-card_"]::after {
     content: "🎄";
     position: absolute; top: 0.5rem; right:0.7rem;
     font-size: 1.1rem
@@ -111,7 +111,6 @@ header[data-testid="stHeader"] {
     z-index: 1000000;
     display: flex; justify-content: space-around;
     pointer-events: none;            
-    z-index: 998;
 }
 .lights i{
     width:10px; height: 14px; border-radius:50%;
@@ -241,6 +240,6 @@ def style_fig(fig):
         paper_bgcolor="rgba(0,0,0,0)",   # transparent → shows the card behind it
         plot_bgcolor="rgba(0,0,0,0)",
         font_color=text,
-        colorway=[accent(), "#E8B931", "#5B7B7A", "#9AA0A6"],  # colours for the lines/bars
+        colorway=[accent(), "#6C5CE7", "#4FA3D9", "#E07AB8", "#9AA0B8"],  # colours for the lines/bars
     )
     return fig
