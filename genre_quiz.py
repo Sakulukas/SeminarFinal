@@ -5,12 +5,15 @@ import pandas as pd
 from taste import build_artist_space, DIMS, Scores, artist_point
 
 Types = {
-    "The Dreamer": {"point": (2, 8, 2), "emoji": "", "text": "Daydreaming your way to Uni"},
-    "The Thinker": {"point": (3, 5, 9), "emoji": "", "text": "Profound taste for deep conversations"},
-    "The Rebel": {"point": (9, 4, 6), "emoji": "", "text": "Intense, loud and authentic"},
-    "The Sunshine": {"point": (6, 9, 3), "emoji": "", "text": "Brings a smile to everybody's face"},
-    "The Wanderer": {"point": (3, 6, 4), "emoji": "", "text": "Calm background music for long trips"},
-    "High Perfomer": {"point": (9, 9, 9), "emoji": "", "text": "Couldn't choose just one dimension to max out"}
+    "The Dreamer": {"point": (2, 8, 2), "emoji": "😴", "text": "Daydreaming your way to Uni"},
+    "The Thinker": {"point": (3, 5, 9), "emoji": "🤔", "text": "Profound taste for deep conversations"},
+    "The Rebel": {"point": (9, 4, 6), "emoji": "👩‍🎤", "text": "Intense, loud and authentic"},
+    "The Sunshine": {"point": (6, 9, 3), "emoji": "🌞", "text": "Brings a smile to everybody's face"},
+    "The Wanderer": {"point": (3, 6, 4), "emoji": "🥾", "text": "Calm background music for long trips"},
+    "High Perfomer": {"point": (9, 9, 9), "emoji": "🤑", "text": "Couldn't choose just one dimension to max out"},
+    "The Star": {"point": (4, 5, 6), "emoji": "🌟", "text": "Hopeful and always searching for the positive things"},
+    "The Regent": {"point": (6, 1, 7), "emoji": "👑", "text": "Controls his playlists with an iron grip"},
+    "The Lover": {"point": (7, 8, 2), "emoji": "💘", "text": "Romanticises even the longest study days"}
 }
 
 def nearest_type(point):
